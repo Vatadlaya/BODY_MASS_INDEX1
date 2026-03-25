@@ -11,18 +11,18 @@ name = st.text_input("Enter your name:")
 height = st.number_input("Enter your height (in cm):", format="%.2f")
 weight = st.number_input("Enter your weight (in kg):", format="%.2f")
 # Calculate BMI
-if st.button("Calculate BMI"):\
-        height_m = height / 100
-        bmi = weight / (height_m ** 2)
-        if bmi < 18.5:
-            category = "Underweight"
-        elif 18.5 <= bmi < 24.9:
-            category = "Normal weight"
+if st.button("Calculate BMI"):
+    height_m = height / 100
+    bmi = weight / (height_m ** 2)
+    if bmi < 18.5:
+        category = "Underweight"
+    elif 18.5 <= bmi < 24.9:
+        category = "Normal weight"
         
-        elif 25 <= bmi < 29.9:
-            category = "Overweight"
-        else:
-            category = "Obese"
-        st.success(f"{name}, your BMI is {bmi:.2f} which is considered {category}")
+    elif 25 <= bmi < 29.9:
+        category = "Overweight"
     else:
-        st.error("Please enter a valid height.")
+        category = "Obese"
+    st.success(f"{name}, your BMI is {bmi:.2f} which is considered {category}")
+else:
+    st.error("Please enter a valid height.")
